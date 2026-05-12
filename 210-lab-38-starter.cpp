@@ -1,6 +1,6 @@
 //COMSC-210-5068, Lab 36, Yang Liu
 #include <iostream>
-#include "IntBinaryTree.h"
+#include "StringBinaryTree.h"
 using namespace std;
 
 int main() {
