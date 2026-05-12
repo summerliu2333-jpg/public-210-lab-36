@@ -1,24 +1,37 @@
 //COMSC-210-5068, Lab 36, Yang Liu
 #include <iostream>
+#include <fstream>
+#include <string>
 #include "StringBinaryTree.h"
 using namespace std;
+
+void loadCodesFromFile(StringBinaryTree &tree, const string &filename) {
+    ifstream file(filename);
+    string code;
+
+    if (!file) {
+        cerr << "Error opening file: " << filename << endl;
+        return;
+    }
+
+    while (getline(file, code)) {
+        if (!code.empty()) {
+            tree.insertNode(code);
+        }
+    }
+
+    file.close();
+    cout << "Successfully loaded codes from " << filename << endl;
+}
 
 int main() {
     StringBinaryTree tree;
 
-    tree.insertNode("FGH123");
-    tree.insertNode("GSC789");
-    tree.insertNode("DEF456");
+    loadCodesFromFile(tree, "codes.txt");
 
-    cout << "Milestone 2: Testing string BST\n";
-    cout << "In-order traversal:\n";
+    cout << "\nMilestone 3: Displaying all codes (in-order):\n";
     tree.displayInOrder();
 
-    string searchVal = "DEF456";
-    if (tree.searchNode(searchVal))
-        cout << searchVal << " found in the tree.\n";
-    else
-        cout << searchVal << " Not found in the tree.\n";
 
     return 0;
 }
